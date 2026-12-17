@@ -1,45 +1,68 @@
-# Criminal Identification with Surveillance Camera
+# Aegis Vision — Privacy-First AI Surveillance Operations
 
-## Overview
-This project enhances law enforcement capabilities by using advanced facial recognition technology to identify and apprehend criminals in real-time from surveillance camera footage. It integrates MongoDB for secure data storage and Twilio API for instant alert notifications to authorities.
+**Live demo:** <!-- LIVE_URL --> _(link added after deployment)_
 
-## Features
-- 🔍 **Real-time Criminal Detection**: Uses facial recognition to match detected faces with stored criminal records.
-- 📡 **Automated Alerts**: Sends SMS notifications to authorities using Twilio API when a criminal is detected.
-- 🗂 **Secure Database**: Stores criminal details and encoded facial features in MongoDB.
-- 📌 **Location Tracking**: Captures the detected criminal's location and shares it via Google Maps.
+Aegis Vision is a privacy-first surveillance operations platform for campuses, malls and smart-city zones. It monitors crowd density, restricted zones, unattended objects and camera health, and runs a full incident-response workflow — **without identifying anyone**. Detection is anonymized (counts + bounding boxes, optional privacy blur), there are no biometric templates, and nothing is stored or transmitted.
 
-## Technology Stack
-- **Programming Language**: Python
-- **Database**: MongoDB (GridFS for image storage)
-- **APIs**: Twilio API for SMS notifications
-- **Libraries**: OpenCV, Face_Recognition, Tkinter (GUI), GridFS
+> Started in 2024 as an academic surveillance-camera project; rebuilt in 2026 as Aegis Vision.
 
-## Installation
+## Highlights
+
+- **Landing + operations console** — premium command-center UI, light/dark themes, fully responsive, keyboard-accessible.
+- **Multi-camera grid** — four synthetic zone feeds with scan overlays, people counts, density, FPS/latency telemetry and pause/resume.
+- **Webcam & image detection** — real on-device face detection via the browser `FaceDetector` API where available (count + boxes only), **privacy-blur toggle**, graceful simulated-marker fallback. Frames never leave the device.
+- **Crowd-density heatmap** — per-zone occupancy against capacity, updated live.
+- **Zones & alert rules** — CRUD for restricted-zone, crowd-density, unattended-object and camera-health rules; search/filter/sort/enable-disable, persisted in `localStorage`.
+- **Incident response workflow** — simulate intrusion / unattended object / crowd surge / camera offline events, then acknowledge → dispatch (simulated team) → resolve, with response-time tracking. Simulated events are clearly labelled.
+- **Camera health & uptime** — status, 30-day uptime, FPS, latency and people-now per camera.
+- **Analytics** — crowd by zone, crowd-by-hour profile, incidents by type/status, average resolution time (CSS bars, no chart library).
+- **Audit log & export** — every operator action logged; incident report export as JSON or CSV, generated locally.
+- **Zero backend** — static HTML/CSS/JS, no API keys, no paid services, deploys free on Vercel Hobby.
+
+## Honest scope
+
+This is a working product demo with **synthetic cameras, zones and incidents**. It performs face *detection* only — it does not identify people, match faces, or store biometric data of any kind. A production deployment would connect real camera streams and a server-side rules engine behind the same console.
+
+## Tech stack
+
+| Layer | Choice |
+|---|---|
+| Frontend | Vanilla HTML / CSS / JavaScript (modular: `index.html`, `css/`, `js/`) |
+| Detection | Browser `FaceDetector` API (on-device) + simulated fallback |
+| Persistence | `localStorage` (zones, incidents, audit, theme) |
+| Hosting | Vercel Hobby (static, `vercel.json` clean URLs + security headers) |
+| Original (2024) | Python · Tkinter · OpenCV · MongoDB/GridFS · Twilio — see [`docs/ORIGINAL_ARCHITECTURE.md`](docs/ORIGINAL_ARCHITECTURE.md) |
+
+## Run locally
+
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/criminal-identification.git
-cd criminal-identification
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Run the application
-python main.py
+git clone https://github.com/Arifcodes11/aegis-vision.git
+cd aegis-vision
+python3 -m http.server 8000
+# open http://localhost:8000
 ```
 
-## How It Works
-1. 📷 **Capture**: The system continuously scans faces from live surveillance footage.
-2. 🔎 **Identify**: Compares detected faces with the database of known criminals.
-3. 🚨 **Alert**: If a match is found, an alert message with location details is sent via Twilio.
-4. 📊 **Manage Database**: Admins can add or remove criminal records.
+No build step, no dependencies, no environment variables. Webcam detection needs a secure context (`localhost` or HTTPS) and a browser with the `FaceDetector` API; otherwise the console offers clearly-labelled simulated markers.
 
-## Future Enhancements
-- 📹 **Multi-Camera Support**: Extend detection to multiple surveillance cameras simultaneously.
-- 🧠 **AI-based Prediction**: Implement AI models to predict criminal activities based on behavior.
-- 📲 **Mobile App Integration**: Provide a mobile interface for law enforcement officers.
+## Project structure
 
-## Contributors
-- **[Arif]** - Developer
+```
+├── index.html                  # Landing page + operations console
+├── css/styles.css              # Charcoal / signal-cyan / crimson design system
+├── js/data.js                  # Synthetic seed data (cameras, zones, incidents)
+├── js/app.js                   # Console logic, detection, CRUD, analytics, export
+├── assets/favicon.svg          # Shield-eye logo mark
+├── docs/
+│   ├── ORIGINAL_ARCHITECTURE.md
+│   └── screenshots/            # Live screenshots added after deployment
+└── vercel.json
+```
 
+## Screenshots
 
+Live screenshots will be added to `docs/screenshots/` after deployment.
+
+## Author
+
+**Mohammed Arif** — Java Backend Developer, Bengaluru.
+GitHub: [@Arifcodes11](https://github.com/Arifcodes11)

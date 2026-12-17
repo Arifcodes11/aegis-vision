@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aegis Vision — Privacy-First AI Surveillance Operations</title>
+<meta name="description" content="Aegis Vision: privacy-first surveillance operations for campuses, malls and smart-city zones. Anonymized detection, crowd density, zone intrusion alerts, camera health and incident response — no biometric identification.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="#" id="brandHome" aria-label="Aegis Vision home">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 3l16 6v13c0 11-7 19-16 23C15 41 8 33 8 22V9z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="22" r="7" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="22" r="2.6" fill="currentColor"/></svg></span>
+    <span class="brand-text"><strong>Aegis Vision</strong><small>PRIVACY-FIRST SURVEILLANCE OPS</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary"><a href="#how">How it works</a><a href="#architecture">Architecture</a><a href="#features">Features</a></nav>
+  <div class="top-actions">
+    <span class="live-pill"><span class="dot"></span> DEMO FEEDS</span>
+    <button class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">◐</button>
+    <button class="btn btn-primary" data-enter>Enter Console →</button>
+  </div>
+</header>
+
+<main id="main">
+<section id="landing">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">// CAMPUSES · MALLS · SMART-CITY ZONES</p>
+      <h1>See the crowd.<br>Protect the <span class="accent">privacy.</span></h1>
+      <p class="lede"><strong>Aegis Vision</strong> is a privacy-first AI surveillance operations platform: anonymized people detection, crowd-density monitoring, restricted-zone intrusion alerts, camera-health tracking and a full incident-response workflow — without ever identifying anyone.</p>
+      <div class="honesty" role="note"><strong>Privacy by design:</strong> detection only (counts + boxes), optional privacy blur, <b>no biometric identification</b>, no face templates, nothing stored or transmitted. Demo cameras and incidents are synthetic and simulated events are labelled.</div>
+      <div class="hero-cta"><button class="btn btn-primary btn-lg" data-enter>Enter Console →</button><a class="btn btn-ghost btn-lg" href="#how">See how it works</a></div>
+      <dl class="hero-stats">
+        <div><dt>4</dt><dd>Demo camera zones</dd></div>
+        <div><dt id="statPeople">—</dt><dd>People counted (demo)</dd></div>
+        <div><dt>0</dt><dd>Identities stored — ever</dd></div>
+        <div><dt>100%</dt><dd>Client-side · no backend</dd></div>
+      </dl>
+    </div>
+    <div class="hero-grid" aria-label="Demo camera grid preview">
+      <div class="grid-head"><span>● LIVE PREVIEW — SYNTHETIC FEEDS</span><span class="mono" id="heroClock">--:--:--</span></div>
+      <div class="cam-grid" id="heroCams"></div>
+      <p class="grid-foot mono">ANONYMIZED DETECTION · COUNTS &amp; BOXES ONLY</p>
+    </div>
+  </div>
+
+  <section class="section" id="how">
+    <p class="eyebrow">// WORKFLOW</p><h2>How it works</h2>
+    <div class="steps">
+      <article><span class="step-n mono">01</span><h3>Sense anonymously</h3><p>Cameras count people and draw detection boxes. Faces can be privacy-blurred; identities are never extracted or stored.</p></article>
+      <article><span class="step-n mono">02</span><h3>Watch density &amp; zones</h3><p>Crowd-density heatmaps flag congestion early, while restricted-zone rules raise intrusion alerts the moment a boundary is crossed.</p></article>
+      <article><span class="step-n mono">03</span><h3>Respond to incidents</h3><p>Intrusions, unattended objects and camera outages flow through acknowledge → dispatch → resolve, with response times tracked.</p></article>
+      <article><span class="step-n mono">04</span><h3>Prove it with data</h3><p>Analytics by zone, hour and incident type, a full audit trail, and one-click JSON/CSV incident reports.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="architecture">
+    <p class="eyebrow">// SYSTEM DESIGN</p><h2>Architecture</h2>
+    <div class="arch" role="img" aria-label="Architecture: cameras, webcam and uploads feed an anonymized on-device detection layer, then crowd and zone rules, incident response, analytics and local persistence.">
+      <div class="arch-box"><h3>Capture</h3><p>Zone camera feeds<br>Webcam (getUserMedia)<br>Image upload</p></div><span class="arch-arrow">→</span>
+      <div class="arch-box accent-box"><h3>Anonymized detection</h3><p>FaceDetector API on-device<br>Counts + boxes + blur<br>No templates · no matching</p></div><span class="arch-arrow">→</span>
+      <div class="arch-box"><h3>Rules engine</h3><p>Crowd-density thresholds<br>Restricted-zone intrusion<br>Unattended-object timers</p></div><span class="arch-arrow">→</span>
+      <div class="arch-box"><h3>Operations</h3><p>Incident response<br>Camera health &amp; uptime<br>Analytics · audit · export</p></div>
+    </div>
+    <p class="muted">Started in 2024 as an academic surveillance-camera project; rebuilt in 2026 as Aegis Vision. The original Python/OpenCV design is documented in <span class="mono">docs/ORIGINAL_ARCHITECTURE.md</span>.</p>
+  </section>
+
+  <section class="section" id="features">
+    <p class="eyebrow">// CAPABILITIES</p><h2>One console for safer spaces</h2>
+    <div class="feat-grid">
+      <article><h3>▦ Multi-camera grid</h3><p>Synthetic zone feeds with scan overlays, people counts and ticking health telemetry.</p></article>
+      <article><h3>◎ Privacy-blur detection</h3><p>Run your webcam with live boxes and one-tap face blur — frames never leave the device.</p></article>
+      <article><h3>♨ Crowd heatmap</h3><p>Density by zone at a glance, with congestion thresholds you control.</p></article>
+      <article><h3>⬡ Zones &amp; alert rules</h3><p>Create restricted zones and rules — intrusion, density, unattended object, camera offline.</p></article>
+      <article><h3>⚠ Incident response</h3><p>Acknowledge, dispatch a simulated team, resolve — response time measured end to end.</p></article>
+      <article><h3>▥ Analytics &amp; audit</h3><p>Crowd by zone/hour, incident mix, camera uptime, audit trail and report export.</p></article>
+    </div>
+    <div class="cta-band"><div><h2>Open the Aegis Vision console</h2><p class="muted">No sign-up. Synthetic demo data loads instantly and resets any time.</p></div><button class="btn btn-primary btn-lg" data-enter>Enter Console →</button></div>
+  </section>
+</section>
+
+<section id="console" hidden>
+  <div class="console-head">
+    <div><p class="eyebrow">// OPERATIONS CONSOLE</p><h2 class="console-title">Aegis Vision Operations</h2></div>
+    <div class="console-actions">
+      <select id="simType" aria-label="Simulation type"><option value="intrusion">Restricted-zone intrusion</option><option value="unattended">Unattended object</option><option value="crowd">Crowd surge</option><option value="offline">Camera offline</option></select>
+      <button class="btn btn-danger" id="runSimTop">⚠ Simulate event</button>
+      <button class="btn btn-ghost" id="exitConsole">← Back to site</button>
+    </div>
+  </div>
+  <div class="console-layout">
+    <nav class="side" aria-label="Console sections" id="sideNav">
+      <button data-view="overview" class="active">▦ Overview</button>
+      <button data-view="cameras">◎ Live Cameras</button>
+      <button data-view="detect">⬆ Webcam &amp; Upload</button>
+      <button data-view="zones">⬡ Zones &amp; Rules</button>
+      <button data-view="incidents">⚠ Incidents <span class="badge" id="incidentBadge">0</span></button>
+      <button data-view="analytics">▥ Analytics</button>
+      <button data-view="audit">≡ Audit Log</button>
+    </nav>
+    <div class="console-main">
+      <div class="view" data-panel="overview">
+        <div class="kpis" id="kpis"></div>
+        <h3 class="panel-title">Camera zones <span class="tag">SYNTHETIC DEMO FEEDS</span></h3>
+        <div class="cam-grid" id="overviewCams"></div>
+        <h3 class="panel-title">Crowd-density heatmap</h3>
+        <div class="heatmap" id="heatmap"></div>
+        <h3 class="panel-title">Latest incidents <span class="tag tag-red">SIMULATED</span></h3>
+        <div id="overviewIncidents" class="alert-list"></div>
+      </div>
+      <div class="view" data-panel="cameras" hidden>
+        <h3 class="panel-title">Live cameras <span class="tag">SYNTHETIC FEEDS · ANONYMIZED OVERLAYS</span></h3>
+        <div class="cam-grid cam-grid-lg" id="consoleCams"></div>
+        <h3 class="panel-title">Camera health &amp; uptime</h3>
+        <div class="table-wrap"><table class="table"><thead><tr><th>Camera</th><th>Zone</th><th>Status</th><th>Uptime (30d)</th><th>FPS</th><th>Latency</th><th>People now</th><th>Action</th></tr></thead><tbody id="healthBody"></tbody></table></div>
+        <p class="muted">Feeds are animated simulations for workflow demonstration. Use <b>Webcam &amp; Upload</b> for real on-device detection on your own camera.</p>
+      </div>
+      <div class="view" data-panel="detect" hidden>
+        <div class="detect-grid">
+          <article class="card">
+            <h3>Webcam detection + privacy blur</h3>
+            <p class="muted">Counts and boxes only. Toggle privacy blur to pixelate detected faces. Frames stay on-device.</p>
+            <div class="media-stage"><video id="webcamVideo" playsinline muted></video><canvas id="webcamCanvas"></canvas><p class="stage-empty" id="webcamEmpty">Camera is off.<br>Start it to run live detection.</p></div>
+            <p class="mono status-line" id="webcamStatus">Status: idle</p>
+            <div class="row">
+              <button class="btn btn-primary" id="webcamStart">Start camera</button>
+              <button class="btn btn-ghost" id="webcamStop" disabled>Stop</button>
+              <button class="btn btn-ghost" id="blurToggle" aria-pressed="false">Privacy blur: OFF</button>
+              <button class="btn btn-ghost" id="webcamSimulate">Simulated markers</button>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Image upload analysis</h3>
+            <p class="muted">Analyse a photo on-device — faces are located and counted, never identified. Blur applies here too.</p>
+            <div class="media-stage"><img id="uploadImg" alt="Uploaded image preview" hidden><canvas id="uploadCanvas"></canvas><p class="stage-empty" id="uploadEmpty">No image selected yet.</p></div>
+            <p class="mono status-line" id="uploadStatus">Status: waiting for image</p>
+            <div class="row">
+              <label class="btn btn-primary file-btn">Choose image<input type="file" id="uploadInput" accept="image/*" hidden></label>
+              <button class="btn btn-ghost" id="uploadClear" disabled>Clear</button>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="view" data-panel="zones" hidden>
+        <div class="toolbar">
+          <input type="search" id="zoneSearch" placeholder="Search zones / rules…" aria-label="Search zones">
+          <select id="zoneType" aria-label="Filter by rule type"><option value="">All rule types</option><option>Restricted zone</option><option>Crowd density</option><option>Unattended object</option><option>Camera health</option></select>
+          <select id="zoneSort" aria-label="Sort zones"><option value="severity">Sort: severity</option><option value="name">Sort: name A–Z</option><option value="updated">Sort: recently updated</option></select>
+          <button class="btn btn-primary" id="zoneAdd">+ Add zone / rule</button>
+          <button class="btn btn-ghost" id="zoneReset">Reset demo data</button>
+        </div>
+        <p class="muted">Zones and rules are synthetic demo configuration, stored only in your browser.</p>
+        <div class="table-wrap"><table class="table"><thead><tr><th>Zone</th><th>Rule type</th><th>Camera</th><th>Threshold</th><th>Severity</th><th>Enabled</th><th>Actions</th></tr></thead><tbody id="zoneBody"></tbody></table></div>
+        <p class="empty" id="zoneEmpty" hidden>No zones match. Try clearing the search or filters.</p>
+      </div>
+      <div class="view" data-panel="incidents" hidden>
+        <div class="toolbar">
+          <select id="simType2" aria-label="Simulation type"><option value="intrusion">Restricted-zone intrusion</option><option value="unattended">Unattended object</option><option value="crowd">Crowd surge</option><option value="offline">Camera offline</option></select>
+          <button class="btn btn-danger" id="runSim">⚠ Simulate event</button>
+          <select id="incidentFilter" aria-label="Filter incidents"><option value="">All incidents</option><option>New</option><option>Acknowledged</option><option>Dispatched</option><option>Resolved</option></select>
+          <span class="muted">Simulated events are labelled — no real person or place is involved.</span>
+        </div>
+        <div id="incidentList" class="alert-list"></div>
+        <p class="empty" id="incidentEmpty" hidden>No incidents yet. Simulate an event to rehearse the response workflow.</p>
+      </div>
+      <div class="view" data-panel="analytics" hidden>
+        <div class="analytics-grid">
+          <article class="card"><h3>Crowd density by zone (people now)</h3><div id="chartZone"></div></article>
+          <article class="card"><h3>Crowd by hour (demo profile)</h3><div id="chartHour"></div></article>
+          <article class="card"><h3>Incidents by type</h3><div id="chartType"></div></article>
+          <article class="card"><h3>Incidents by status · avg response</h3><div id="chartStatus"></div><p class="mono status-line" id="responseStat"></p></article>
+        </div>
+      </div>
+      <div class="view" data-panel="audit" hidden>
+        <div class="toolbar">
+          <button class="btn btn-primary" id="exportJson">Export incident report (JSON)</button>
+          <button class="btn btn-ghost" id="exportCsv">Export incidents (CSV)</button>
+          <button class="btn btn-ghost" id="auditClear">Clear audit log</button>
+        </div>
+        <div id="auditList" class="audit-list"></div>
+        <p class="empty" id="auditEmpty" hidden>No actions logged yet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <p><strong>Aegis Vision</strong> — privacy-first surveillance operations, built by Mohammed Arif. Started in 2024 as an academic surveillance-camera project; rebuilt in 2026 as Aegis Vision. Demo data is synthetic, events are simulated, and no biometric identification is performed.</p>
+  <p class="mono muted">ZERO BACKEND · NO API KEYS · FRAMES NEVER LEAVE YOUR DEVICE</p>
+</footer>
+
+<div class="modal-backdrop" id="zoneModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="zoneModalTitle">
+    <h3 id="zoneModalTitle">Add zone / rule</h3>
+    <form id="zoneForm">
+      <label>Zone name <input name="name" required maxlength="60" placeholder="e.g. Library Entrance"></label>
+      <label>Rule type <select name="type"><option>Restricted zone</option><option>Crowd density</option><option>Unattended object</option><option>Camera health</option></select></label>
+      <label>Camera <select name="camera"><option>CAM-01</option><option>CAM-02</option><option>CAM-03</option><option>CAM-04</option></select></label>
+      <label>Threshold <input name="threshold" required maxlength="40" placeholder="e.g. > 40 people / 60s dwell"></label>
+      <label>Severity <select name="severity"><option>Critical</option><option>High</option><option selected>Medium</option><option>Low</option></select></label>
+      <div class="row end"><button type="button" class="btn btn-ghost" id="zoneCancel">Cancel</button><button class="btn btn-primary" type="submit">Save rule</button></div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
