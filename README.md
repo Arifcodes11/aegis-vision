@@ -1,6 +1,6 @@
 # Aegis Vision — Privacy-First AI Surveillance Operations
 
-**Live demo:** <!-- LIVE_URL --> _(link added after deployment)_
+**Live demo:** https://aegis-vision-seven.vercel.app
 
 Aegis Vision is a privacy-first surveillance operations platform for campuses, malls and smart-city zones. It monitors crowd density, restricted zones, unattended objects and camera health, and runs a full incident-response workflow — **without identifying anyone**. Detection is anonymized (counts + bounding boxes, optional privacy blur), there are no biometric templates, and nothing is stored or transmitted.
 
