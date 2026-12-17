@@ -1,7 +1,9 @@
 <p align="center"><img src="assets/favicon.svg" width="72" alt="Aegis Vision logo"></p>
 <h1 align="center">Aegis Vision</h1>
 <p align="center"><b>Privacy-first AI surveillance operations</b><br>Crowd density · Restricted zones · Camera health · Incident response</p>
-<p align="center"><a href="https://getaegisvision.vercel.app"><b>Live demo</b></a> · <a href="docs/ORIGINAL_ARCHITECTURE.md">Original 2024 architecture</a></p>
+<p align="center"><a href="https://getaegisvision.vercel.app"><b>🟢 Live demo — getaegisvision.vercel.app</b></a> · <a href="docs/ORIGINAL_ARCHITECTURE.md">Original 2024 architecture</a></p>
+
+<p align="center"><img src="docs/screenshots/landing.jpg" width="680" alt="Aegis Vision landing page preview"></p>
 
 Aegis Vision is a privacy-first surveillance operations platform for campuses, malls and smart-city zones. It monitors crowd density, restricted zones, unattended objects and camera health, and runs a full incident-response workflow — **without identifying anyone**. Detection is anonymized (counts + bounding boxes, optional privacy blur), there are no biometric templates, and nothing is stored or transmitted.
 
@@ -74,3 +76,7 @@ No build step, no dependencies, no environment variables. Webcam detection needs
 ## Author
 
 **Mohammed Arif** — [@Arifcodes11](https://github.com/Arifcodes11)
+
+---
+
+© 2024 Mohammed Arif. All rights reserved.
