@@ -55,13 +55,21 @@ No build step, no dependencies, no environment variables. Webcam detection needs
 ├── assets/favicon.svg          # Shield-eye logo mark
 ├── docs/
 │   ├── ORIGINAL_ARCHITECTURE.md
-│   └── screenshots/            # Live screenshots added after deployment
+│   └── screenshots/            # Live demo screenshots
 └── vercel.json
 ```
 
 ## Screenshots
-
-_Live screenshots are added in [`docs/screenshots/`](docs/screenshots/) after deployment._
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/screenshots/landing.jpg" width="380" alt="Aegis Vision landing page"><br><sub><b>Landing</b> — product overview and live preview</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/console.jpg" width="380" alt="Operations console overview"><br><sub><b>Console</b> — KPIs, camera grid, crowd heatmap</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/screenshots/cameras.jpg" width="380" alt="Live cameras view"><br><sub><b>Live Cameras</b> — feeds, telemetry, health</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/analytics.jpg" width="380" alt="Analytics view"><br><sub><b>Analytics</b> — crowd and incident insights</sub></td>
+  </tr>
+</table>
 
 ## Author
 
