@@ -1,6 +1,7 @@
-# Aegis Vision — Privacy-First AI Surveillance Operations
-
-**Live demo:** https://aegis-vision-seven.vercel.app
+<p align="center"><img src="assets/favicon.svg" width="72" alt="Aegis Vision logo"></p>
+<h1 align="center">Aegis Vision</h1>
+<p align="center"><b>Privacy-first AI surveillance operations</b><br>Crowd density · Restricted zones · Camera health · Incident response</p>
+<p align="center"><a href="https://aegis-vision-seven.vercel.app"><b>Live demo</b></a> · <a href="docs/ORIGINAL_ARCHITECTURE.md">Original 2024 architecture</a></p>
 
 Aegis Vision is a privacy-first surveillance operations platform for campuses, malls and smart-city zones. It monitors crowd density, restricted zones, unattended objects and camera health, and runs a full incident-response workflow — **without identifying anyone**. Detection is anonymized (counts + bounding boxes, optional privacy blur), there are no biometric templates, and nothing is stored or transmitted.
 
@@ -42,7 +43,7 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-No build step, no dependencies, no environment variables. Webcam detection needs a secure context (`localhost` or HTTPS) and a browser with the `FaceDetector` API; otherwise the console offers clearly-labelled simulated markers.
+No build step, no dependencies, no environment variables. Webcam detection needs a secure context (`https://` or `localhost`) and camera permission; everything else works from the file system.
 
 ## Project structure
 
@@ -60,9 +61,8 @@ No build step, no dependencies, no environment variables. Webcam detection needs
 
 ## Screenshots
 
-Live screenshots will be added to `docs/screenshots/` after deployment.
+_Live screenshots are added in [`docs/screenshots/`](docs/screenshots/) after deployment._
 
 ## Author
 
-**Mohammed Arif** — Java Backend Developer, Bengaluru.
-GitHub: [@Arifcodes11](https://github.com/Arifcodes11)
+**Mohammed Arif** — [@Arifcodes11](https://github.com/Arifcodes11)
