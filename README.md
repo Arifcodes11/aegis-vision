@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/favicon.svg" width="72" alt="Aegis Vision logo"></p>
+<p align="center"><img src="frontend/assets/favicon.svg" width="72" alt="Aegis Vision logo"></p>
 <h1 align="center">Aegis Vision</h1>
 <p align="center"><b>Privacy-first AI surveillance operations</b><br>Crowd density · Restricted zones · Camera health · Incident response</p>
 <p align="center"><a href="https://getaegisvision.vercel.app"><b>🟢 Live demo — getaegisvision.vercel.app</b></a> · <a href="docs/ORIGINAL_ARCHITECTURE.md">Original 2024 architecture</a></p>
@@ -30,17 +30,17 @@ This is a working product demo with **synthetic cameras, zones and incidents**. 
 
 | Layer | Choice |
 |---|---|
-| Frontend | Vanilla HTML / CSS / JavaScript (modular: `index.html`, `css/`, `js/`) |
+| Frontend | Vanilla HTML / CSS / JavaScript (modular: `frontend/index.html`, `frontend/css/`, `frontend/js/`) |
 | Detection | Browser `FaceDetector` API (on-device) + simulated fallback |
 | Persistence | `localStorage` (zones, incidents, audit, theme) |
-| Hosting | Vercel Hobby (static, `vercel.json` clean URLs + security headers) |
+| Hosting | Vercel Hobby (static, `frontend/vercel.json` clean URLs + security headers) |
 | Original (2024) | Python · Tkinter · OpenCV · MongoDB/GridFS · Twilio — see [`docs/ORIGINAL_ARCHITECTURE.md`](docs/ORIGINAL_ARCHITECTURE.md) |
 
 ## Run locally
 
 ```bash
 git clone https://github.com/Arifcodes11/aegis-vision.git
-cd aegis-vision
+cd aegis-vision/frontend
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
@@ -54,7 +54,7 @@ No build step, no dependencies, no environment variables. Webcam detection needs
 ├── css/styles.css              # Charcoal / signal-cyan / crimson design system
 ├── js/data.js                  # Synthetic seed data (cameras, zones, incidents)
 ├── js/app.js                   # Console logic, detection, CRUD, analytics, export
-├── assets/favicon.svg          # Shield-eye logo mark
+├── frontend/assets/favicon.svg          # Shield-eye logo mark
 ├── docs/
 │   ├── ORIGINAL_ARCHITECTURE.md
 │   └── screenshots/            # Live demo screenshots
@@ -72,6 +72,26 @@ No build step, no dependencies, no environment variables. Webcam detection needs
     <td align="center" width="50%"><img src="docs/screenshots/analytics.jpg" width="380" alt="Analytics view"><br><sub><b>Analytics</b> — crowd and incident insights</sub></td>
   </tr>
 </table>
+
+## Security
+
+- **Strict response headers** (`vercel.json`) — Content-Security-Policy (`script-src 'self'`, no inline/eval scripts; `object-src 'none'`, `frame-ancestors 'none'`), `X-Frame-Options: DENY`, `nosniff`, Referrer-Policy, Permissions-Policy (camera same-origin only; microphone/geolocation/payment off), Cross-Origin-Opener/Resource-Policy and HSTS.
+- **XSS-safe rendering** — every user-entered or `localStorage`-stored value is HTML-escaped before rendering, and stored data is schema-validated on load (enum whitelists, length caps, array size caps), so corrupted or tampered storage cannot inject markup.
+- **Input limits** — zone/rule names and thresholds are trimmed and length-capped; image uploads are restricted to PNG/JPEG/WebP/GIF up to 8 MB (max 8000×8000) and processed only on-device.
+- **Safe exports** — CSV cells are quoted and formula-injection-guarded (`=`, `+`, `-`, `@` prefixes neutralised); JSON/CSV reports are generated locally with fixed filenames.
+- **Privacy** — webcam frames and uploaded images never leave the device, camera tracks stop on exit/page-hide, and there are no API keys, secrets, accounts or backend to compromise.
+
+## Development & project structure
+
+Static frontend only — there is intentionally no backend in this repository.
+
+| Document | Contents |
+| --- | --- |
+| [docs/PRINCIPLES.md](docs/PRINCIPLES.md) | Development principles (SOLID, DRY, KISS, YAGNI, 12-Factor, secure by design) |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Frontend/backend separation and repository layout |
+| [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Local setup, scripts and verification checklist |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Hosting, environment and rollback |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute |
 
 ## Author
 

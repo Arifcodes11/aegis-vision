@@ -133,11 +133,11 @@
           </article>
           <article class="card">
             <h3>Image upload analysis</h3>
-            <p class="muted">Analyse a photo on-device — faces are located and counted, never identified. Blur applies here too.</p>
+            <p class="muted">Analyse a photo on-device — faces are located and counted, never identified. PNG/JPEG/WebP/GIF, max 8 MB. Blur applies here too.</p>
             <div class="media-stage"><img id="uploadImg" alt="Uploaded image preview" hidden><canvas id="uploadCanvas"></canvas><p class="stage-empty" id="uploadEmpty">No image selected yet.</p></div>
             <p class="mono status-line" id="uploadStatus">Status: waiting for image</p>
             <div class="row">
-              <label class="btn btn-primary file-btn">Choose image<input type="file" id="uploadInput" accept="image/*" hidden></label>
+              <label class="btn btn-primary file-btn">Choose image<input type="file" id="uploadInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label>
               <button class="btn btn-ghost" id="uploadClear" disabled>Clear</button>
             </div>
           </article>
@@ -196,10 +196,10 @@
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="zoneModalTitle">
     <h3 id="zoneModalTitle">Add zone / rule</h3>
     <form id="zoneForm">
-      <label>Zone name <input name="name" required maxlength="60" placeholder="e.g. Library Entrance"></label>
+      <label>Zone name <input name="name" required minlength="2" maxlength="60" autocomplete="off" placeholder="e.g. Library Entrance"></label>
       <label>Rule type <select name="type"><option>Restricted zone</option><option>Crowd density</option><option>Unattended object</option><option>Camera health</option></select></label>
       <label>Camera <select name="camera"><option>CAM-01</option><option>CAM-02</option><option>CAM-03</option><option>CAM-04</option></select></label>
-      <label>Threshold <input name="threshold" required maxlength="40" placeholder="e.g. > 40 people / 60s dwell"></label>
+      <label>Threshold <input name="threshold" required maxlength="40" autocomplete="off" placeholder="e.g. > 40 people / 60s dwell"></label>
       <label>Severity <select name="severity"><option>Critical</option><option>High</option><option selected>Medium</option><option>Low</option></select></label>
       <div class="row end"><button type="button" class="btn btn-ghost" id="zoneCancel">Cancel</button><button class="btn btn-primary" type="submit">Save rule</button></div>
     </form>

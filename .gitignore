@@ -1,2 +1,11 @@
 .DS_Store
 *.log
+
+# editor / OS / local env (additive)
+Thumbs.db
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+.vercel
